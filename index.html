@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#2f7de1">
+<title>RoboAventura</title>
+<link rel="stylesheet" href="css/app.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/app-192.png">
+<link rel="apple-touch-icon" href="img/app-192.png">
+</head>
+<body>
+
+<!-- Pantalla de inicio: mapa de fases -->
+<section id="home">
+  <header class="home-head">
+    <h1>🤖 RoboAventura</h1>
+    <div class="head-actions">
+      <button id="btn-connect-home" class="btn-connect-mirror">🔌 Conectar robot</button>
+      <button class="btn-settings icon-btn" title="Ajustes">⚙️</button>
+    </div>
+  </header>
+  <div id="map"></div>
+</section>
+
+<!-- Editor de una fase -->
+<section id="editor" hidden>
+  <header class="ed-head">
+    <button id="btn-back" class="icon-btn" title="Volver">🏠</button>
+    <h2 id="lv-title"></h2>
+    <button id="btn-sim">🖥️ Simulador</button>
+    <button id="btn-connect">🔌 Conectar robot</button>
+    <button id="btn-stop" class="big stop" title="Parar">⏹</button>
+    <button id="btn-run" class="big go" title="¡Vamos!">▶️ ¡Vamos!</button>
+  </header>
+  <main class="ed-main">
+    <div id="blockly"></div>
+    <div id="tabs" hidden></div>
+    <aside id="sim-panel">
+      <div class="sim-head">
+        <b>🖥️ Simulador</b>
+        <button id="sim-close" title="Cerrar">✕</button>
+      </div>
+      <canvas id="sim"></canvas>
+      <div id="sim-extra" class="sim-extra" hidden>
+        <button id="sim-button">🔘 Mantén pulsado el botón del robot</button>
+        <button id="sim-light">☀️ Es de día</button>
+      </div>
+    </aside>
+    <div id="bubble"></div>
+  </main>
+  <nav class="ch-bar">
+    <button id="ch-prev" class="ch-arrow" title="Reto anterior">◀</button>
+    <span id="ch-num"></span>
+    <span id="ch-text"></span>
+    <button id="ch-hint" class="ch-icon" title="Pista">💡</button>
+    <button id="ch-star" class="ch-icon" title="¡Lo he conseguido!">☆</button>
+    <button id="ch-next" class="ch-arrow" title="Reto siguiente">▶</button>
+  </nav>
+</section>
+
+<dialog id="settings">
+  <h3>⚙️ Ajustes (para mayores)</h3>
+  <label>Duración de ¼ de vuelta en el robot real: <b id="set-quarter-val"></b>
+    <input id="set-quarter" type="range" min="200" max="1500" step="10">
+  </label>
+  <p class="small">Depende de las pilas y del suelo. Conecta el robot, pulsa «Probar» y ajusta hasta que gire justo 90°.</p>
+  <button id="set-test-turn">↪️ Probar ¼ de vuelta</button>
+  <hr>
+  <label class="row"><input id="set-unlock" type="checkbox"> Abrir todas las fases</label>
+  <button id="set-any">🔍 Conectar a cualquier dispositivo Bluetooth</button>
+  <button id="set-reset" class="danger">Borrar progreso</button>
+  <hr>
+  <button id="set-close">Cerrar</button>
+</dialog>
+
+<dialog id="intro">
+  <div id="intro-emoji"></div>
+  <h3 id="intro-title"></h3>
+  <p id="intro-text"></p>
+  <button id="intro-ok" class="go">¡A programar!</button>
+</dialog>
+
+<div id="rotate"><div>📱</div><p>Gira la tablet</p></div>
+<div id="toast"></div>
+<div id="confetti"></div>
+
+<script src="vendor/blockly_compressed.js"></script>
+<script src="vendor/blocks_compressed.js"></script>
+<script src="vendor/javascript_compressed.js"></script>
+<script src="vendor/es.js"></script>
+<script src="js/protocol.js"></script>
+<script src="js/robots.js"></script>
+<script src="js/blocks.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
